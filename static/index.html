@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>训练课修正</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --paper: #fffdf8;
+      --ink: #1f1b16;
+      --muted: #6d655b;
+      --line: #d9d0c3;
+      --accent: #2f6f4e;
+      --warn: #9a4a12;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 220px 1fr 1fr;
+    }
+    aside {
+      border-right: 1px solid var(--line);
+      background: #efe8dc;
+      overflow: auto;
+    }
+    aside h1 {
+      margin: 0;
+      padding: 8px 16px 12px;
+      font-size: 16px;
+    }
+    .books {
+      padding: 12px 12px 0;
+    }
+    .books select {
+      width: 100%;
+      font: inherit;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 8px;
+      background: #fff;
+    }
+    .lesson {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    .lesson.active { background: var(--paper); font-weight: 600; }
+    .lesson.reviewed .title::after {
+      content: " ✓";
+      color: var(--accent);
+    }
+    .lesson .meta { color: var(--muted); font-size: 12px; }
+    .warn { color: var(--warn); }
+    main, .scan {
+      overflow: auto;
+      background: var(--paper);
+    }
+    .scan iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #ddd;
+    }
+    form { padding: 16px 20px 40px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    input, textarea {
+      font: inherit;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 8px;
+      background: #fff;
+      min-width: 0;
+    }
+    textarea { width: 100%; min-height: 52px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+    th { font-size: 12px; color: var(--muted); font-weight: 600; text-align: left; }
+    td input[type="text"], td input[type="number"] { width: 100%; }
+    .toolbar { display: flex; gap: 8px; align-items: center; margin: 16px 0; }
+    button.primary {
+      background: var(--accent);
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .status { color: var(--muted); }
+    .status.ok { color: var(--accent); }
+    .status.err { color: #a31f1f; }
+    .check { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); padding-top: 22px; }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="books" id="books"></div>
+    <h1>训练课</h1>
+    <div id="list"></div>
+  </aside>
+  <div class="scan"><iframe id="scan" title="扫描件"></iframe></div>
+  <main>
+    <form id="form">
+      <div class="row">
+        <label>课次<input id="lesson" readonly /></label>
+        <label>日期<input id="date" type="date" /></label>
+        <label style="flex:1">主题<input id="theme" /></label>
+      </div>
+      <label>主题备注<textarea id="theme_note"></textarea></label>
+      <label style="margin-top:8px">本节备注<textarea id="session_note"></textarea></label>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%">动作</th>
+            <th style="width:10%">重量kg</th>
+            <th style="width:10%">次数或时间</th>
+            <th style="width:8%">组数</th>
+            <th style="width:9%">弹力带</th>
+            <th>备注</th>
+            <th style="width:36px">存疑</th>
+            <th style="width:150px"></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="toolbar">
+        <button class="primary" type="submit">保存这一课</button>
+        <span class="status" id="status"></span>
+      </div>
+    </form>
+  </main>
+  <script>
+    const listEl = document.getElementById("list");
+    const booksEl = document.getElementById("books");
+    const statusEl = document.getElementById("status");
+    const rowsEl = document.getElementById("rows");
+    let current = null;
+    let lastScanKey = "";
+    let notebookId = Number(localStorage.getItem("fitness-notebook") || 1);
+
+    function scanUrl(session) {
+      if (!session.folder || !session.source_file) return "";
+      const page = Number(session.source_page) || 0;
+      const hash = page ? "page=" + page + "&zoom=150" : "zoom=150";
+      // Query string makes the URL unique per page. Browser PDF viewers ignore
+      // hash-only changes on an already loaded file, so they would stay put.
+      const q = page ? ("?p=" + page) : "";
+      return "/scans/" + session.folder + "/" + session.source_file + q + "#" + hash;
+    }
+
+    function showScan(session) {
+      const url = scanUrl(session);
+      const key = (session.folder || "") + "/" + (session.source_file || "") + ":" + (session.source_page || "");
+      if (key === lastScanKey && document.getElementById("scan") && document.getElementById("scan").src) return;
+      lastScanKey = key;
+      const old = document.getElementById("scan");
+      const iframe = document.createElement("iframe");
+      iframe.id = "scan";
+      iframe.title = "扫描件";
+      old.replaceWith(iframe);
+      iframe.src = url || "about:blank";
+    }
+
+    const field = (name, type, value, extra = "") =>
+      `<input type="${type}" data-k="${name}" value="${esc(value ?? "")}" ${extra} />`;
+
+    function esc(v) {
+      return String(v).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function exerciseRow(ex = {}) {
+      const tr = document.createElement("tr");
+      tr.dataset.extra = JSON.stringify({
+        target: ex.target || "",
+        weight_lb: ex.weight_lb ?? null,
+        work: ex.work || "",
+        rest: ex.rest || "",
+        grip: ex.grip || "",
+        phase: ex.phase || "",
+        superset: ex.superset || "",
+        skipped: !!ex.skipped,
+        reps_scheme: ex.reps_scheme || null
+      });
+      tr.innerHTML = `
+        <td>${field("name", "text", ex.name)}</td>
+        <td>${field("weight_kg", "number", ex.weight_kg, 'step="0.5"')}</td>
+        <td>${field("reps", "text", ex.reps)}</td>
+        <td>${field("sets", "number", ex.sets, 'step="1"')}</td>
+        <td>${field("band", "text", ex.band)}</td>
+        <td>${field("note", "text", ex.note)}</td>
+        <td class="check"><input type="checkbox" data-k="uncertain" ${ex.uncertain ? "checked" : ""} /></td>
+        <td>
+          <button class="ghost" type="button" data-ins-before title="在上方插入">上</button>
+          <button class="ghost" type="button" data-ins-after title="在下方插入">下</button>
+          <button class="ghost" type="button" data-del>删</button>
+        </td>
+      `;
+      tr.querySelector("[data-ins-before]").onclick = () => tr.before(exerciseRow());
+      tr.querySelector("[data-ins-after]").onclick = () => tr.after(exerciseRow());
+      tr.querySelector("[data-del]").onclick = () => {
+        tr.remove();
+        if (!rowsEl.querySelector("tr")) rowsEl.appendChild(exerciseRow());
+      };
+      return tr;
+    }
+
+    function collectExercises() {
+      return [...rowsEl.querySelectorAll("tr")].map(tr => {
+        const get = k => tr.querySelector(`[data-k="${k}"]`);
+        const num = k => {
+          const v = get(k).value.trim();
+          return v === "" ? null : Number(v);
+        };
+        const extra = JSON.parse(tr.dataset.extra || "{}");
+        return {
+          ...extra,
+          name: get("name").value.trim(),
+          weight_kg: num("weight_kg"),
+          reps: get("reps").value.trim(),
+          sets: num("sets"),
+          band: get("band").value.trim(),
+          note: get("note").value.trim(),
+          uncertain: get("uncertain").checked
+        };
+      });
+    }
+
+    async function loadBooks() {
+      const books = await (await fetch("/api/notebooks")).json();
+      if (!books.some(b => b.id === notebookId) && books[0]) notebookId = books[0].id;
+      booksEl.innerHTML = "";
+      const sel = document.createElement("select");
+      books.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b.id;
+        const reviewed = b.reviewed_count || 0;
+        const total = b.session_count || 0;
+        opt.textContent = (b.title || ("笔记 " + b.folder))
+          + (total ? ` ${reviewed}/${total}` : "");
+        if (b.id === notebookId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.onchange = () => {
+        notebookId = Number(sel.value);
+        localStorage.setItem("fitness-notebook", String(notebookId));
+        current = null;
+        lastScanKey = "";
+        loadList().then(sessions => {
+          if (sessions[0]) openLesson(sessions[0].lesson);
+        });
+      };
+      booksEl.appendChild(sel);
+      return books;
+    }
+
+    async function loadList() {
+      const sessions = await (await fetch("/api/sessions?notebook=" + notebookId)).json();
+      listEl.innerHTML = "";
+      sessions.forEach(s => {
+        const btn = document.createElement("button");
+        btn.className = "lesson"
+          + (current && current.lesson === s.lesson ? " active" : "")
+          + (s.reviewed ? " reviewed" : "");
+        btn.innerHTML = `<div class="title">第 ${s.lesson} 课</div>
+          <div class="meta">${s.date || ""} ${s.theme || ""}
+          ${s.uncertain_count ? `<span class="warn"> · ${s.uncertain_count} 处存疑</span>` : ""}</div>`;
+        btn.onclick = () => openLesson(s.lesson);
+        listEl.appendChild(btn);
+      });
+      return sessions;
+    }
+
+    async function openLesson(lesson) {
+      const session = await (await fetch("/api/sessions/" + lesson)).json();
+      current = session;
+      document.getElementById("lesson").value = session.lesson;
+      document.getElementById("date").value = session.date || "";
+      document.getElementById("theme").value = session.theme || "";
+      document.getElementById("theme_note").value = session.theme_note || "";
+      document.getElementById("session_note").value = session.session_note || "";
+      rowsEl.innerHTML = "";
+      (session.exercises || []).forEach(ex => rowsEl.appendChild(exerciseRow(ex)));
+      if (!rowsEl.querySelector("tr")) rowsEl.appendChild(exerciseRow());
+      showScan(session);
+      if (session.reviewed) {
+        statusEl.className = "status ok";
+        statusEl.textContent = "已修订" + (session.reviewed_at ? " · " + session.reviewed_at : "");
+      } else {
+        statusEl.className = "status";
+        statusEl.textContent = "";
+      }
+      await loadList();
+    }
+
+    document.getElementById("form").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!current) return;
+      const body = {
+        date: document.getElementById("date").value,
+        theme: document.getElementById("theme").value,
+        theme_note: document.getElementById("theme_note").value,
+        session_note: document.getElementById("session_note").value,
+        source_file: current.source_file,
+        exercises: collectExercises()
+      };
+      const res = await fetch("/api/sessions/" + current.lesson, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        statusEl.className = "status err";
+        statusEl.textContent = "保存失败";
+        return;
+      }
+      statusEl.className = "status ok";
+      statusEl.textContent = "已保存，已标记修订";
+      await loadBooks();
+      await openLesson(current.lesson);
+    };
+
+    loadBooks().then(() => loadList()).then(sessions => {
+      if (sessions[0]) openLesson(sessions[0].lesson);
+    });
+  </script>
+</body>
+</html>

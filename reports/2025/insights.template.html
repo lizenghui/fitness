@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2025 · 年度训练人格</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--green:#28d45d;--muted:#a8c3ae;--ink:#f6fff7;--mono:Menlo,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:#050907;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}.toolbar{max-width:1296px;margin:0 auto;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:14px}.toolbar a{font-size:12px;color:var(--muted);text-decoration:none}.toolbar strong{font-size:15px;font-weight:500}.deck{display:grid;gap:28px;padding:0 28px 40px;justify-content:center}.story{position:relative;width:1296px;height:698px;overflow:hidden;background:radial-gradient(ellipse at 108% -12%,#18582a 0%,#092c14 32%,#020a04 61%,#000 83%);padding:54px 86px 49px;display:flex;flex-direction:column}.story-header{display:flex;justify-content:space-between;align-items:center;font:11px var(--mono);letter-spacing:2px;color:var(--muted)}.story-header b{font-weight:normal;color:var(--green)}.story h1{color:var(--green);font-size:105px;line-height:1.15;letter-spacing:-4px;margin:58px 0 23px;font-weight:850;position:relative;z-index:1}.story-copy{font-size:38px;line-height:1.5;letter-spacing:-.7px;white-space:pre-line;margin:0;position:relative;z-index:1;max-width:1124px}.story-footer{margin-top:auto;position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;border-top:1px solid #285134;padding-top:20px}.fact{font-size:16px;line-height:1.8;max-width:900px;color:#a9c6b1}.source{font:10px var(--mono);letter-spacing:1px;margin-top:7px;color:#72907b}.story-number{font:40px/1 var(--mono);color:#2b663d}.single .toolbar{display:none}.single .deck{padding:0;gap:0;display:block}.single{width:1296px}.single .story{display:none}.single .story.selected{display:flex}@media(max-width:1352px){body:not(.single) .story{width:calc(100vw - 56px);height:auto;aspect-ratio:1296/698;padding:4.2vw 6.6vw 3.8vw}body:not(.single) .story h1{font-size:7.7vw;margin:4.3vw 0 1.7vw;letter-spacing:-.3vw}body:not(.single) .story-copy{font-size:2.8vw}body:not(.single) .story-header{font-size:.85vw;letter-spacing:.15vw}body:not(.single) .story-footer{padding-top:1.5vw;gap:2vw}body:not(.single) .fact{font-size:1.15vw}body:not(.single) .source{font-size:.72vw;margin-top:.5vw}body:not(.single) .story-number{font-size:3vw}}@media(max-width:600px){.toolbar{padding:18px 14px}.toolbar strong{font-size:12px}.toolbar a{font-size:10px}.deck{padding:0 12px 25px;gap:12px}body:not(.single) .story{width:calc(100vw - 24px)}}@media print{.toolbar{display:none}.deck{padding:0;display:block}.story{break-after:page}.story:last-child{break-after:auto}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:1296px 698px;margin:0}}
+@media print{body:not(.single) .story{width:1296px;height:698px;aspect-ratio:auto;padding:54px 86px 49px}body:not(.single) .story h1{font-size:105px;margin:58px 0 23px;letter-spacing:-4px}body:not(.single) .story-copy{font-size:38px}body:not(.single) .story-header{font-size:11px;letter-spacing:2px}body:not(.single) .story-footer{padding-top:20px;gap:30px}body:not(.single) .fact{font-size:16px}body:not(.single) .source{font-size:10px;margin-top:7px}body:not(.single) .story-number{font-size:40px}}
+</style>
+</head>
+<body>
+<nav class="toolbar"><a href="index.html">← 返回年度战报</a><strong>2025 / 年度训练人格</strong><a href="fitness-2025-insights.pdf" download>下载 8 张卡片 PDF ↗</a></nav>
+<main class="deck" id="deck"></main>
+<script id="report-data" type="application/json">__REPORT_DATA__</script>
+<script>
+const reportData=JSON.parse(document.getElementById('report-data').textContent);
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+const selected=new URLSearchParams(location.search).get('card');
+if(selected!==null)document.body.classList.add('single');
+document.getElementById('deck').innerHTML=reportData.insights.map((insight,index)=>`<article class="story ${selected===insight.slug?'selected':''}" id="${insight.slug}" aria-label="${escapeHtml(insight.title)}"><header class="story-header"><span>2025 / PERSONAL TRAINING RECAP</span><b>年度训练人格 · ${String(index+1).padStart(2,'0')} / 08</b></header><h1>${escapeHtml(insight.title)}</h1><p class="story-copy">${escapeHtml(insight.copy)}</p><footer class="story-footer"><div><div class="fact">${escapeHtml(insight.fact)}</div><div class="source">根据 2025 年个人训练记录生成 · 文案为趣味表达，数据见注脚</div></div><span class="story-number">${String(index+1).padStart(2,'0')}</span></footer></article>`).join('');
+window.reportReady=true;
+</script>
+</body>
+</html>

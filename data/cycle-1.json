@@ -1,0 +1,585 @@
+{
+  "cycle": 1,
+  "source_dir": "1",
+  "member": "李增辉",
+  "coach": "刘志刚",
+  "package": "50+2",
+  "period": {
+    "start": "2023-09-08",
+    "end": "2024-01-26"
+  },
+  "notes": [
+    "从扫描件 0.pdf–10.pdf 识读。手写笔迹部分重量/次数可能有误，字段 uncertain 为 true 的建议对照原图。",
+    "综合评估表（围度/体脂）四张均为空白，未录入。",
+    "引体颜色（绿/紫/蓝）为弹力带辅助。自重引体个数记在 theme_note。",
+    "重量单位默认 kg；明确写 lb 的保留 lb。"
+  ],
+  "attendance": [
+    {"date": "2023-09-08", "time": "19:00"},
+    {"date": "2023-09-12", "time": "19:00"},
+    {"date": "2023-09-15", "time": "19:00"},
+    {"date": "2023-09-19", "time": "19:00"},
+    {"date": "2023-09-22", "time": "19:00"},
+    {"date": "2023-09-26", "time": "19:00"},
+    {"date": "2023-09-28", "time": "18:30"},
+    {"date": "2023-10-10", "time": "19:00"},
+    {"date": "2023-10-13", "time": "19:00"},
+    {"date": "2023-10-17", "time": "19:00"},
+    {"date": "2023-10-20", "time": "19:00"},
+    {"date": "2023-10-24", "time": "19:00"},
+    {"date": "2023-10-27", "time": "18:30"},
+    {"date": "2023-10-31", "time": "18:30"},
+    {"date": "2023-11-07", "time": "18:30"},
+    {"date": "2023-11-14", "time": "18:30"},
+    {"date": "2023-11-17", "time": "18:30"},
+    {"date": "2023-11-21", "time": "19:00"},
+    {"date": "2023-11-24", "time": "18:40"},
+    {"date": "2023-11-28", "time": "18:30"},
+    {"date": "2023-12-01", "time": "19:30"},
+    {"date": "2023-12-05", "time": "18:30"},
+    {"date": "2023-12-08", "time": "18:30"},
+    {"date": "2023-12-13", "time": "18:00"},
+    {"date": "2023-12-15", "time": "18:30"},
+    {"date": "2023-12-20", "time": "18:30"},
+    {"date": "2023-12-22", "time": "19:00"},
+    {"date": "2023-12-25", "time": "19:00"},
+    {"date": "2024-01-02", "time": "18:30"},
+    {"date": "2024-01-05", "time": "18:30"},
+    {"date": "2024-01-09", "time": "18:30"},
+    {"date": "2024-01-12", "time": "18:30"},
+    {"date": "2024-01-16", "time": "18:30"},
+    {"date": "2024-01-19", "time": "18:30"},
+    {"date": "2024-01-23", "time": "18:00"},
+    {"date": "2024-01-26", "time": "18:00"}
+  ],
+  "sessions": [
+    {
+      "lesson": 1,
+      "date": "2023-09-08",
+      "week_label": "第一周",
+      "theme": "增肌、全身恢复训练、泡沫轴",
+      "source": "1.pdf",
+      "exercises": [
+        {"name": "静态伸展", "detail": "伟大拉伸、下犬式、婴儿式、背侧伸展、前侧伸展", "phase": "warmup"},
+        {"name": "核心激活", "detail": "平板支撑、侧支撑、蚌式、臀桥", "phase": "warmup"},
+        {"name": "动态伸展", "detail": "弓步伸展+旋转、娃娃蹲", "phase": "warmup"},
+        {"name": "增强式", "detail": "下蹲跳、前推后蹬", "phase": "warmup"},
+        {"name": "哑铃深蹲", "weight_kg": 20, "superset": "A"},
+        {"name": "高位下拉", "weight_kg": 40, "superset": "A"},
+        {"name": "交替弓步", "superset": "A"},
+        {"name": "绳索硬拉", "weight_lb": 40, "superset": "B"},
+        {"name": "SM深蹲", "weight_kg": 20, "superset": "B"},
+        {"name": "波比跳", "reps": 10, "sets": 2, "superset": "B"},
+        {"name": "VIPR左右侧摆", "work": "30s/30s", "sets": 3, "phase": "metcon"}
+      ]
+    },
+    {
+      "lesson": 2,
+      "date": "2023-09-12",
+      "theme": "增肌、全身恢复训练",
+      "source": "1.pdf",
+      "exercises": [
+        {"name": "泡沫轴", "detail": "小腿、大腿后、臀、大腿外/前/内侧、背、大圆肌", "phase": "warmup"},
+        {"name": "静态伸展", "detail": "蜘蛛式、婴儿式、鸽子式", "phase": "warmup"},
+        {"name": "核心激活", "detail": "平板抬腿、侧支撑、蚌式", "phase": "warmup"},
+        {"name": "动态伸展", "detail": "侧弓步伸展、侧步、开合深蹲", "phase": "warmup"},
+        {"name": "增强式", "detail": "弓步跳、哑铃抓举", "phase": "warmup"},
+        {"name": "塔式推胸", "weight_kg": 20, "sets": 4, "superset": "A", "note": "大式平板"},
+        {"name": "哑铃硬拉", "weight_kg": 15, "sets": 4, "superset": "A"},
+        {"name": "斜向上拉", "sets": 4, "superset": "A"},
+        {"name": "坐姿划船", "weight_kg": 50, "sets": 4, "target": "后束", "superset": "B"},
+        {"name": "SM深蹲", "weight_kg": 30, "sets": 4, "superset": "B"},
+        {"name": "仰卧卷腹", "sets": 4, "superset": "B"},
+        {"name": "VIPR左右侧摆前后", "work": "45s/45s", "sets": 3, "phase": "metcon"}
+      ]
+    },
+    {
+      "lesson": 3,
+      "date": "2023-09-15",
+      "theme": "上肢",
+      "source": "2.pdf",
+      "exercises": [
+        {"name": "杠铃平板卧推", "weight_kg": 30, "reps": 12, "sets": 4, "superset": "A"},
+        {"name": "臀桥/保加利亚蹲", "reps": 8, "rest": "1min", "superset": "A", "uncertain": true},
+        {"name": "上斜凳划船", "weight_kg": 10, "reps": 12, "sets": 4, "superset": "B"},
+        {"name": "滑盘深蹲", "weight_kg": 10, "reps": 15, "rest": "1min", "superset": "B"},
+        {"name": "绳索推举", "reps": 12, "superset": "C", "uncertain": true},
+        {"name": "高位下拉", "weight_lb": 40, "rest": "1min", "superset": "C"}
+      ]
+    },
+    {
+      "lesson": 4,
+      "date": "2023-09-19",
+      "theme": "上肢推",
+      "source": "2.pdf",
+      "exercises": [
+        {"name": "平板杠铃卧推", "weight_kg": 30, "reps": 12},
+        {"name": "六角杠硬拉", "weight_kg": 60, "reps": 10},
+        {"name": "上斜哑铃卧推", "weight_kg": 7.5, "reps": 12, "note": "塔式；附加卧推2.5kg×2、提膝卷腹10次"},
+        {"name": "哑铃单腿硬拉", "weight_lb": 20, "reps": 8, "reps_note": "每侧"},
+        {"name": "SM推举", "weight_kg": 20, "reps": 12, "uncertain": true}
+      ]
+    },
+    {
+      "lesson": 5,
+      "date": "2023-09-22",
+      "theme": "上肢拉",
+      "source": "2.pdf",
+      "exercises": [
+        {"name": "引体向上", "band": "绿", "reps": 12, "sets": 4, "note": "绿"},
+        {"name": "保加利亚蹲", "weight_kg": 10, "reps": 8, "sets": 4, "reps_note": "每侧"},
+        {"name": "上斜凳划船", "weight_kg": 12.5, "reps": 12, "sets": 4},
+        {"name": "弓步走", "weight_kg": 5, "reps": 16, "reps_note": "步"},
+        {"name": "高位下拉", "grip": "宽握", "weight_kg": 30, "reps": 12, "sets": 4},
+        {"name": "滑盘平板", "reps": 10},
+        {"name": "绳索弯举", "weight_kg": 15, "reps": 12, "sets": 4},
+        {"name": "伐木", "reps": 10, "reps_note": "每侧"}
+      ]
+    },
+    {
+      "lesson": 6,
+      "date": "2023-09-26",
+      "theme": "上肢",
+      "source": "2.pdf",
+      "exercises": [
+        {"name": "杠铃卧推", "target": "胸", "weight_kg": 30, "reps": 12, "sets": 4},
+        {"name": "哑铃上斜卧推", "target": "胸", "weight_kg": 10, "reps": 12, "sets": 4},
+        {"name": "引体向上", "target": "背", "band": "绿", "reps": 12, "sets": 4},
+        {"name": "上斜凳划船", "target": "背", "weight_kg": 12.5, "reps": 12, "sets": 4},
+        {"name": "塔推", "target": "肩", "weight_kg": 0, "reps": 12, "sets": 4},
+        {"name": "绳索面拉", "target": "肩", "weight_kg": 30, "reps": 12, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 7,
+      "date": "2023-09-28",
+      "theme": "下肢",
+      "source": "3.pdf",
+      "exercises": [
+        {"name": "杠铃深蹲", "weight_kg": 50, "reps": 12, "sets": 4},
+        {"name": "杠铃硬拉", "weight_kg": 40, "reps": 12, "sets": 4},
+        {"name": "弓步走", "weight_kg": 5, "reps": 24, "sets": 4, "note": "5kg×2"},
+        {"name": "臀推", "weight_kg": 20, "reps": 12, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 8,
+      "date": "2023-10-10",
+      "theme": "推",
+      "source": "3.pdf",
+      "exercises": [
+        {"name": "杠铃平板卧推", "weight_kg": 30, "reps": 12, "sets": 4},
+        {"name": "塔式推胸", "incline": true, "weight_kg": 5, "reps": 12, "sets": 4, "note": "5kg×2"},
+        {"name": "杠铃深蹲", "weight_kg": 50, "reps": 12, "sets": 4},
+        {"name": "史密斯推举", "weight_kg": 12.5, "reps": 12, "sets": 4},
+        {"name": "侧平举", "weight_kg": 5, "reps": 12, "sets": 4},
+        {"name": "绳索臂屈伸", "weight_kg": 15, "reps": 12, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 9,
+      "date": "2023-10-13",
+      "theme": "拉",
+      "source": "3.pdf",
+      "exercises": [
+        {"name": "反向划船", "reps": 12, "sets": 4},
+        {"name": "杠铃硬拉", "weight_kg": 40, "reps": 12, "sets": 4},
+        {"name": "上斜凳划船", "weight_kg": 12.5, "reps": 12, "sets": 4},
+        {"name": "绳索面拉", "weight_kg": 30, "reps": 12, "sets": 4, "superset": "A"},
+        {"name": "杠铃弯举", "weight_kg": 8, "reps": 12, "sets": 4, "superset": "A"},
+        {"name": "单臂绳索划船", "weight_kg": 15, "reps": 12, "sets": 4, "reps_note": "每侧", "superset": "A"}
+      ]
+    },
+    {
+      "lesson": 10,
+      "date": "2023-10-17",
+      "theme": "推",
+      "source": "3.pdf",
+      "exercises": [
+        {"name": "杠铃平板卧推", "weight_kg": 32.5, "reps": 12, "sets": 4, "note": "哑铃15kg"},
+        {"name": "塔推下斜", "weight_kg": 5, "reps": 12, "sets": 4, "note": "5kg×2"},
+        {"name": "杠铃深蹲", "weight_kg": 55, "reps": 12, "sets": 4, "note": "4组+1"},
+        {"name": "弓步走", "weight_kg": 7.5, "reps": 24, "sets": 4, "reps_note": "步"},
+        {"name": "杠铃推举", "weight_kg": 13, "reps": 12, "sets": 4, "note": "另18kg×2组"},
+        {"name": "侧平举", "weight_kg": 5, "reps": 15, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 11,
+      "date": "2023-10-20",
+      "theme": "拉",
+      "source": "4.pdf",
+      "exercises": [
+        {"name": "反向划船/引体", "band": "绿", "reps": 12, "sets": 4},
+        {"name": "杠铃硬拉", "weight_kg": 45, "reps": 12, "sets": 4, "target": "三角肌", "uncertain": true},
+        {"name": "臀推", "weight_kg": 40, "reps": 12, "sets": 4},
+        {"name": "哑铃划船", "weight_kg": 12.5, "reps": 12, "sets": 4},
+        {"name": "单臂划船", "weight_kg": 10, "reps": 12, "sets": 4, "reps_note": "每侧"},
+        {"name": "绳索面拉", "weight_kg": 35, "reps": 12, "sets": 4},
+        {"name": "哑铃弯举", "weight_kg": 5, "reps": 12, "sets": 4, "target": "二头"}
+      ]
+    },
+    {
+      "lesson": 12,
+      "date": "2023-10-24",
+      "theme": null,
+      "source": "4.pdf",
+      "exercises": [
+        {"name": "杠铃深蹲", "weight_kg": 65, "reps": 5, "sets": 3},
+        {"name": "杠铃卧推", "weight_kg": 40, "reps": 5, "sets": 3},
+        {"name": "杠铃硬拉", "weight_kg": 65, "reps": 5, "sets": 3},
+        {"name": "杠铃推举", "weight_kg": 20, "reps": 8, "sets": 5},
+        {"name": "引体向上", "band": "紫绿", "reps": 8, "sets": 5},
+        {"name": "卷腹", "reps": 15, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 13,
+      "date": "2023-10-27",
+      "theme": null,
+      "source": "4.pdf",
+      "exercises": [
+        {"name": "杠铃深蹲", "weight_kg": 60, "reps": 5, "sets": 3},
+        {"name": "杠铃卧推", "weight_kg": 40, "reps": 5, "sets": 3},
+        {"name": "杠铃硬拉", "weight_kg": 65, "reps": 5, "sets": 3},
+        {"name": "杠铃推举", "weight_kg": 20, "reps": 8, "sets": 5},
+        {"name": "引体向上", "band": "紫", "reps": 8, "sets": 5},
+        {"name": "卷腹", "reps": 15, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 14,
+      "date": "2023-10-31",
+      "theme": null,
+      "source": "4.pdf",
+      "exercises": [
+        {"name": "杠铃硬拉", "weight_kg": 70, "reps": 5, "sets": 3},
+        {"name": "杠铃卧推", "weight_kg": 45, "reps": 5, "sets": 3},
+        {"name": "臀推", "weight_kg": 40, "reps": 12, "sets": 4},
+        {"name": "杠铃推举", "weight_kg": 20, "reps_scheme": [12, 10, 8, 8], "sets": 4},
+        {"name": "引体向上", "band": "紫", "reps": 8, "sets": 4},
+        {"name": "卷腹", "reps": 15, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 15,
+      "date": "2023-11-07",
+      "theme": null,
+      "source": "5.pdf",
+      "exercises": [
+        {"name": "杠铃深蹲", "weight_kg": 70, "reps": 5, "sets": 3},
+        {"name": "杠铃卧推", "weight_kg": 45, "reps": 5, "sets": 3},
+        {"name": "杠铃硬拉", "weight_kg": 70, "reps": 5, "sets": 3},
+        {"name": "杠铃推举", "weight_kg": 20, "reps": 10, "sets": 4},
+        {"name": "引体向上", "band": "紫", "reps": 8, "sets": 4},
+        {"name": "卷腹/两头起", "reps": 15, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 16,
+      "date": "2023-11-14",
+      "theme": null,
+      "source": "5.pdf",
+      "exercises": [
+        {"name": "杠铃深蹲", "weight_kg": 70, "reps": 6, "sets": 3},
+        {"name": "杠铃卧推", "weight_kg": 47.5, "reps": 5, "sets": 3},
+        {"name": "杠铃硬拉", "weight_kg": 70, "reps": 6, "sets": 3},
+        {"name": "杠铃推举", "weight_kg": 20, "reps": 10, "sets": 4},
+        {"name": "引体向上", "band": "绿", "reps": 10, "sets": 4, "note": "反手划船"},
+        {"name": "侧支撑", "work": "30s", "sets": 4}
+      ]
+    },
+    {
+      "lesson": 17,
+      "date": "2023-11-17",
+      "theme": null,
+      "source": "5.pdf",
+      "exercises": [
+        {"name": "杠铃深蹲", "weight_kg": 70, "reps": 7, "sets": 3},
+        {"name": "杠铃卧推", "weight_kg": 47.5, "reps": 5, "sets": 3},
+        {"name": "杠铃硬拉", "weight_kg": 70, "reps": 7, "sets": 3},
+        {"name": "杠铃推举", "weight_kg": 20, "reps": 10, "sets": 4},
+        {"name": "引体向上", "band": "蓝", "reps": 10, "sets": 4},
+        {"name": "卷腹", "reps": 15, "sets": 3}
+      ]
+    },
+    {
+      "lesson": 18,
+      "date": "2023-11-21",
+      "theme": null,
+      "source": "5.pdf",
+      "exercises": [
+        {"name": "杠铃平板卧推", "weight_kg": 35, "reps_scheme": [12, 12, 12, 8], "sets": 4, "superset": "胸"},
+        {"name": "哑铃平板卧推", "weight_kg": 15, "reps": 8, "sets": 4, "superset": "胸"},
+        {"name": "上斜飞鸟推", "weight_kg": 5, "reps_scheme": [12, 12, 12, 8], "sets": 4, "superset": "胸"},
+        {"name": "坐姿杠铃推举", "weight_kg": 13, "reps": 12, "sets": 4, "note": "另15kg×10", "superset": "肩"},
+        {"name": "侧平举", "weight_kg": 5, "reps": 15, "sets": 4, "superset": "肩"},
+        {"name": "绳索臂屈伸", "weight_kg": 20, "reps": 12, "sets": 4, "target": "三头"}
+      ]
+    },
+    {
+      "lesson": 19,
+      "date": "2023-11-24",
+      "theme": "背、二头",
+      "source": "6.pdf",
+      "theme_note": "外加独立引体3个",
+      "exercises": [
+        {"name": "反向划船→引体", "reps": 10, "sets": 4},
+        {"name": "上斜凳划船", "weight_kg": 12.5, "reps": 12, "sets": 4},
+        {"name": "高位下拉", "weight_kg": 45, "reps": 12, "sets": 4},
+        {"name": "绳索面拉", "weight_kg": 35, "reps": 12, "sets": 4, "note": "30kg+5kg", "superset": "A"},
+        {"name": "俯身飞鸟", "weight_kg": 5, "reps": 12, "sets": 4, "superset": "A"},
+        {"name": "杠铃弯举", "weight_kg": 8, "reps": 12, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 20,
+      "date": "2023-11-28",
+      "theme": "胸、肩、三头",
+      "source": "6.pdf",
+      "exercises": [
+        {"name": "杠铃平板卧推", "target": "胸大肌", "weight_kg": 37, "reps": 12, "sets": 4},
+        {"name": "哑铃平板卧推", "target": "胸大肌", "weight_kg": 15, "reps": 8, "sets": 4, "note": "8+8，另10+10"},
+        {"name": "上斜塔推", "target": "胸大肌", "weight_kg": 5, "reps": 12, "sets": 4},
+        {"name": "坐姿杠铃推举", "target": "三角肌前束", "weight_kg": 15.5, "reps": 10, "sets": 4},
+        {"name": "侧平举", "target": "三角肌前束", "weight_kg": 7.5, "reps": 12, "sets": 4},
+        {"name": "绳索臂屈伸", "target": "三头", "weight_kg": 20, "reps": 12, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 21,
+      "date": "2023-12-01",
+      "theme": "上肢拉",
+      "source": "6.pdf",
+      "theme_note": "外加4个独立引体一次",
+      "exercises": [
+        {"name": "引体向上", "band": "绿", "reps": 10, "sets": 4},
+        {"name": "滑铁卢划船", "weight_kg": 20, "reps": 12, "sets": 4, "uncertain": true},
+        {"name": "上斜凳划船", "weight_kg": 12.5, "reps": 12, "sets": 4},
+        {"name": "坐姿宽握开肘划船", "weight_kg": 35, "reps": 12, "sets": 4, "note": "下次直握40kg"},
+        {"name": "绳索面拉", "weight_kg": 31, "reps": 12, "sets": 4},
+        {"name": "杠铃弯举", "weight_kg": 8, "reps": 12, "sets": 4, "note": "+2.5kg×2组"}
+      ]
+    },
+    {
+      "lesson": 22,
+      "date": "2023-12-05",
+      "theme": "上肢推",
+      "source": "6.pdf",
+      "exercises": [
+        {"name": "杠铃平板卧推", "weight_kg": 37.5, "reps_scheme": [10, 10, 12, 12], "sets": 4},
+        {"name": "哑铃平板卧推", "weight_kg": 15, "reps": 10, "sets": 4},
+        {"name": "上斜塔推", "weight_kg": 7.5, "reps": 12, "sets": 4, "note": "12+12+10+10"},
+        {"name": "坐姿杠铃推举", "weight_kg": 15.5, "reps": 12, "sets": 4},
+        {"name": "侧平举", "weight_kg": 7.5, "reps": 12, "sets": 4},
+        {"name": "绳索臂屈伸", "weight_kg": 20, "reps": 12, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 23,
+      "date": "2023-12-08",
+      "theme": "上肢拉",
+      "source": "7.pdf",
+      "exercises": [
+        {"name": "引体向上", "band": "绿", "reps": 10, "sets": 4},
+        {"name": "上斜凳划船", "weight_kg": 12.5, "reps": 12, "sets": 4},
+        {"name": "绳索单臂划船", "weight_kg": 25, "reps": 12, "sets": 4, "reps_note": "每侧"},
+        {"name": "上斜凳俯身提拉", "weight_kg": 18, "reps": 12, "sets": 4},
+        {"name": "面拉", "weight_kg": 31, "reps": 12, "sets": 4},
+        {"name": "杠铃弯举", "weight_kg": 10.5, "reps": 12, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 24,
+      "date": "2023-12-13",
+      "theme": "上肢推",
+      "source": "7.pdf",
+      "theme_note": "自重引体3个",
+      "exercises": [
+        {"name": "杠铃平板卧推", "weight_kg": 37.5, "reps": 12, "sets": 4},
+        {"name": "哑铃平板卧推", "weight_kg": 15, "reps": 12, "sets": 4},
+        {"name": "上斜塔式推", "weight_kg": 7.5, "reps": 12, "sets": 4},
+        {"name": "坐姿哑铃推举", "weight_kg": 18, "reps": 8, "sets": 4},
+        {"name": "侧平举", "weight_kg": 7.5, "reps": 12, "sets": 4},
+        {"name": "杠铃仰卧臂屈伸", "weight_kg": 12.5, "reps": 12, "sets": 4, "note": "8kg×1组 + 12.5kg×3组"}
+      ]
+    },
+    {
+      "lesson": 25,
+      "date": "2023-12-15",
+      "theme": "上肢拉",
+      "source": "7.pdf",
+      "theme_note": "自重引体4个",
+      "exercises": [
+        {"name": "引体向上", "band": "绿", "reps": 12, "sets": 4},
+        {"name": "上斜凳划船", "weight_kg": 15, "reps": 10, "sets": 4},
+        {"name": "坐姿划船", "weight_kg": 55, "reps": 12, "sets": 4, "note": "50+5kg"},
+        {"name": "上斜凳俯身提拉", "weight_kg": 18, "reps": 12, "sets": 4},
+        {"name": "钢索面拉", "weight_kg": 40, "reps": 12, "sets": 4},
+        {"name": "杠铃弯举", "weight_kg": 13, "reps": 10, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 26,
+      "date": "2023-12-20",
+      "theme": "上肢推",
+      "source": "7.pdf",
+      "theme_note": "自重引体5个（有新手程）",
+      "session_note": "肩关节弹响疼痛",
+      "exercises": [
+        {"name": "杠铃平板卧推", "weight_kg": 40, "reps_scheme": [12, 10, 10, 8], "sets": 4},
+        {"name": "哑铃平板卧推", "weight_kg": 15, "reps": 12, "sets": 4},
+        {"name": "上斜塔推", "weight_kg": 10, "reps": 10, "sets": 4},
+        {"name": "坐姿杠铃推举", "weight_kg": 18, "reps": 12, "sets": 4},
+        {"name": "侧平举", "weight_kg": 7.5, "reps": 15, "sets": 3, "note": "做了3组"},
+        {"name": "杠铃仰卧臂屈伸", "weight_kg": 10, "reps": 12, "sets": 4, "skipped": true, "note": "X"}
+      ]
+    },
+    {
+      "lesson": 27,
+      "date": "2023-12-22",
+      "theme": "上肢拉",
+      "source": "8.pdf",
+      "theme_note": "自重引体3个",
+      "exercises": [
+        {"name": "引体向上", "band": "绿", "reps": 12, "sets": 4},
+        {"name": "上斜凳划船", "weight_kg": 15, "reps": 12, "sets": 4},
+        {"name": "对握下拉", "weight_kg": 55, "reps": 12, "sets": 4},
+        {"name": "上斜凳俯身提拉", "weight_kg": 18, "reps": 12, "sets": 4},
+        {"name": "钢索面拉", "weight_kg": 40, "reps": 12, "sets": 4},
+        {"name": "杠铃弯举", "weight_kg": 13, "reps": 12, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 28,
+      "date": "2023-12-25",
+      "theme": "全身",
+      "source": "8.pdf",
+      "exercises": [
+        {"name": "杠铃深蹲", "weight_kg": 70, "reps_scheme": [12, 10, 8, 6], "sets": 4},
+        {"name": "杠铃卧推", "weight_kg": 40, "reps": 12, "sets": 4},
+        {"name": "杠铃硬拉", "weight_kg": 60, "reps": 12, "sets": 3, "note": "40kg×12 后加到60kg"},
+        {"name": "坐姿推举", "weight_kg": 18, "reps": 12, "sets": 4},
+        {"name": "引体向上", "band": "绿", "reps": 12, "sets": 4},
+        {"name": "卷腹", "weight_kg": 10, "reps": 15, "sets": 3, "note": "5kg×1 + 10kg×2"}
+      ]
+    },
+    {
+      "lesson": 29,
+      "date": "2024-01-02",
+      "theme": "上肢推",
+      "source": "8.pdf",
+      "exercises": [
+        {"name": "杠铃平板卧推", "weight_kg": 40, "reps": 12, "sets": 4},
+        {"name": "哑铃平板卧推", "weight_kg": 15, "reps": 12, "sets": 4},
+        {"name": "上斜塔式推", "weight_kg": 10, "reps": 10, "sets": 4},
+        {"name": "坐姿哑铃推举", "weight_kg": 18, "reps": 12, "sets": 4},
+        {"name": "侧平举", "weight_kg": 7.5, "reps": 15, "sets": 4},
+        {"name": "杠铃臂屈伸", "weight_kg": 10.5, "reps": 12, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 30,
+      "date": "2024-01-05",
+      "theme": "上肢拉",
+      "source": "8.pdf",
+      "theme_note": "肩关节轻度",
+      "exercises": [
+        {"name": "引体向上", "band": "绿", "reps": 12, "sets": 4},
+        {"name": "上斜凳划船", "weight_kg": 15, "reps": 12, "sets": 4},
+        {"name": "对握下拉", "weight_kg": 55, "reps": 12, "sets": 4},
+        {"name": "上斜凳俯身提拉", "weight_kg": 20.5, "reps": 12, "sets": 4},
+        {"name": "面拉", "weight_kg": 45, "reps": 12, "sets": 4},
+        {"name": "上斜凳弯举", "weight_kg": 5, "reps": 12, "sets": 4, "note": "12次×1 + 10次×3"}
+      ]
+    },
+    {
+      "lesson": 31,
+      "date": "2024-01-09",
+      "theme": "上肢推",
+      "source": "9.pdf",
+      "theme_note": "自重引体4个",
+      "exercises": [
+        {"name": "杠铃平板卧推", "weight_kg": 50, "reps": 5, "sets": 3},
+        {"name": "哑铃卧推", "weight_kg": 20, "reps": 5, "sets": 3},
+        {"name": "上斜塔推", "weight_kg": 17.5, "reps": "3-5", "sets": 3, "note": "17.5kg×2"},
+        {"name": "坐姿杠铃推举", "weight_kg": 20, "reps": "3-5", "sets": 3},
+        {"name": "侧平举", "weight_kg": 10, "reps": 10, "sets": 3},
+        {"name": "杠铃臂屈伸", "weight_kg": 22.5, "reps": 6, "sets": 3}
+      ]
+    },
+    {
+      "lesson": 32,
+      "date": "2024-01-12",
+      "theme": "上肢拉",
+      "source": "9.pdf",
+      "theme_note": "自重24（识读，可能是引体个数）",
+      "exercises": [
+        {"name": "引体向上", "band": "紫", "reps_scheme": [10, 6, 6, 6]},
+        {"name": "上斜凳划船", "weight_kg": 20, "reps": 5, "sets": 4},
+        {"name": "对握下拉", "weight_kg": 80, "reps": 5, "sets": 4, "note": "3组+1"},
+        {"name": "上斜凳提拉", "weight_kg": 28, "reps_scheme": [8, 8, 8, 8], "sets": 4, "note": "3组+1"},
+        {"name": "面拉", "weight_kg": 60, "reps_scheme": [6, 6, 6, 6], "sets": 4, "note": "3组+1"},
+        {"name": "杠铃弯举", "weight_kg": 20, "reps": 5, "sets": 3}
+      ]
+    },
+    {
+      "lesson": 33,
+      "date": "2024-01-16",
+      "theme": "上肢推",
+      "source": "9.pdf",
+      "theme_note": "自重引体5个",
+      "exercises": [
+        {"name": "杠铃平板卧推", "weight_kg": 45, "reps": 12, "sets": 4},
+        {"name": "哑铃卧推", "weight_kg": 17.5, "reps": 12, "sets": 4},
+        {"name": "上斜塔推", "weight_kg": 15, "reps": 8, "sets": 4, "note": "约12.5–15kg"},
+        {"name": "坐姿杠铃推举", "weight_kg": 20, "reps": 8, "sets": 4},
+        {"name": "侧平举", "weight_kg": 10, "reps": 10, "sets": 4},
+        {"name": "杠铃臂屈伸", "weight_kg": 18, "reps": 12, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 34,
+      "date": "2024-01-19",
+      "theme": "上肢拉",
+      "source": "9.pdf",
+      "exercises": [
+        {"name": "引体向上", "band": "绿", "reps": 12, "sets": 4},
+        {"name": "上斜凳划船", "weight_kg": 17.5, "sets": 4, "note": "次数栏写12+12+12+12，可能记在引体上"},
+        {"name": "高位下拉", "weight_kg": 55, "reps": 12, "sets": 4},
+        {"name": "上斜凳杠铃提拉", "weight_kg": 20, "reps": 12, "sets": 4},
+        {"name": "面拉", "weight_kg": 45, "reps": 12, "sets": 4},
+        {"name": "杠铃弯举", "weight_kg": 15.5, "reps": 12, "sets": 4}
+      ]
+    },
+    {
+      "lesson": 35,
+      "date": "2024-01-23",
+      "theme": "上肢推",
+      "source": "10.pdf",
+      "theme_note": "标准自重引体5个",
+      "exercises": [
+        {"name": "杠铃平板卧推", "weight_kg": 55, "reps": 5, "sets": 3},
+        {"name": "哑铃平板卧推", "weight_kg": 20, "reps": 5, "sets": 3},
+        {"name": "上斜塔推", "weight_kg": 20, "reps": 5, "sets": 3, "note": "20kg×2"},
+        {"name": "坐姿杠铃推举", "weight_kg": 40, "reps": 5, "sets": 3, "uncertain": true, "note": "相对前课20kg跳较大，建议核对原图"},
+        {"name": "侧平举", "weight_kg": 10, "reps": 12, "sets": 4},
+        {"name": "杠铃臂屈伸", "weight_kg": 23, "reps": 5, "sets": 3}
+      ]
+    },
+    {
+      "lesson": 36,
+      "date": "2024-01-26",
+      "theme": "上肢拉",
+      "source": "10.pdf",
+      "exercises": [
+        {"name": "引体向上", "band": "绿紫", "reps": 8, "sets": 4, "note": "1组自重 + 3组辅助"},
+        {"name": "高位下拉", "weight_kg": 80, "sets": 4, "note": "8次×1 + 6次×1 + 5次×2"},
+        {"name": "坐姿划船", "weight_kg": 80, "sets": 4, "note": "6次×3 + 5次×1"},
+        {"name": "上斜凳提拉", "weight_kg": 28, "reps": 8, "sets": 4},
+        {"name": "面拉", "weight_kg": 60, "reps": 6, "sets": 4},
+        {"name": "杠铃弯举", "weight_kg": 20, "reps": 6, "sets": 4}
+      ]
+    }
+  ]
+}

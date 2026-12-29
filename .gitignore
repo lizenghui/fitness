@@ -1,0 +1,23 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+node_modules/
+
+# Local tool output and temporary PDF processing files
+.joycode/
+.playwright-cli/
+.tmp_pdf*/
+
+# Local report preview screenshots
+.desktop-preview.png
+.mobile-preview.png
+
+# SQLite transient files
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
